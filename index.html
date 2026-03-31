@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>gstack专家系统 - 世界顶级思维合集</title>
+  <style>
+    :root {
+      --primary: #1a237e;
+      --secondary: #ff6f00;
+      --accent: #03dac6;
+      --dark: #0d0d2b;
+      --light: #f8f9fa;
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+      min-height: 100vh;
+      color: white;
+      line-height: 1.6;
+    }
+    
+    /* 导航栏 */
+    .navbar {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: white;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .logo-icon {
+      font-size: 1.8rem;
+      animation: pulse 2s infinite;
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+    
+    .nav-link {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+    
+    .nav-link:hover {
+      color: white;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    
+    .nav-link.active {
+      color: var(--accent);
+      background: rgba(3, 218, 198, 0.1);
+    }
+    
+    /* 英雄区域 */
+    .hero {
+      text-align: center;
+      padding: 4rem 1rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .hero-icon {
+      font-size: 100px;
+      margin-bottom: 1rem;
+      animation: float 3s infinite;
+    }
+    
+    h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: linear-gradient(45deg, var(--accent), #bb86fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .subtitle {
+      font-size: 1.25rem;
+      opacity: 0.9;
+      margin-bottom: 2rem;
+    }
+    
+    /* 思维框架网格 */
+    .frameworks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 3rem auto;
+      max-width: 1200px;
+      padding: 0 1rem;
+    }
+    
+    .framework-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .framework-card:hover {
+      transform: translateY(-10px);
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--accent);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+    
+    .framework-icon {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .framework-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--accent);
+    }
+    
+    .framework-desc {
+      opacity: 0.8;
+      margin-bottom: 1rem;
+    }
+    
+    .principles {
+      margin-top: 1rem;
+    }
+    
+    .principle {
+      background: rgba(187, 134, 252, 0.1);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      margin: 0.5rem 0;
+      font-size: 0.9rem;
+      border-left: 3px solid #bb86fc;
+    }
+    
+    /* 专家咨询 */
+    .consultation {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 3rem;
+      margin: 4rem auto;
+      max-width: 800px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .consultation-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--accent);
+      text-align: center;
+    }
+    
+    .input-group {
+      margin: 2rem 0;
+    }
+    
+    .question-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 1.2rem;
+      color: white;
+      font-size: 1.1rem;
+      font-family: inherit;
+    }
+    
+    .question-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(3, 218, 198, 0.2);
+    }
+    
+    .ask-button {
+      background: linear-gradient(135deg, var(--accent) 0%, #018786 100%);
+      color: white;
+      border: none;
+      padding: 1.2rem 2.5rem;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      width: 100%;
+    }
+    
+    .ask-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(3, 218, 198, 0.3);
+    }
+    
+    .response {
+      background: rgba(3, 218, 198, 0.1);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-top: 2rem;
+      border-left: 4px solid var(--accent);
+      display: none;
+    }
+    
+    .response-title {
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+    
+    /* 页脚 */
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      margin-top: 4rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      opacity: 0.7;
+    }
+    
+    /* 动画 */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+    
+    /* 响应式 */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+      }
+      
+      h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero-icon {
+        font-size: 70px;
+      }
+      
+      .frameworks-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .consultation {
+        padding: 2rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <a href="#" class="logo">
+      <span class="logo-icon">🧠⚡</span>
+      <span>gstack专家系统</span>
+    </a>
+    <div class="nav-links">
+      <a href="#frameworks" class="nav-link active">思维框架</a>
+      <a href="#consultation" class="nav-link">专家咨询</a>
+      <a href="#about" class="nav-link">关于</a>
+    </div>
+  </nav>
+
+  <!-- 英雄区域 -->
+  <div class="hero">
+    <div class="hero-icon">🧠⚡</div>
+    <h1>gstack专家系统</h1>
+    <p class="subtitle">融合世界顶级思维：Google工程思维 × Martin Fowler原则 × Paul Graham哲学 × Elon Musk创新</p>
+  </div>
+
+  <!-- 思维框架 -->
+  <div id="frameworks" class="frameworks-grid">
+    <div class="framework-card" onclick="showFrameworkDetail('google')">
+      <div class="framework-icon">🏢</div>
+      <div class="framework-title">Google Staff Engineer 思维</div>
+      <div class="framework-desc">大规模系统设计、技术领导力、工程卓越文化</div>
+      <div class="principles">
+        <div class="principle">第一性原理思考</div>
+        <div class="principle">系统设计优先</div>
+        <div class="principle">数据驱动决策</div>
+        <div class="principle">技术债务管理</div>
+      </div>
+    </div>
+    
+    <div class="framework-card" onclick="showFrameworkDetail('fowler')">
+      <div class="framework-icon">🔧</div>
+      <div class="framework-title">Martin Fowler 工程思维</div>
+      <div class="framework-desc">重构艺术、持续交付、领域驱动设计、测试驱动开发</div>
+      <div class="principles">
+        <div class="principle">持续重构</div>
+        <div class="principle">测试驱动开发</div>
+        <div class="principle">领域建模</div>
+        <div class="principle">演进式架构</div>
+      </div>
+    </div>
+    
+    <div class="framework-card" onclick="showFrameworkDetail('graham')">
+      <div class="framework-icon">🚀</div>
+      <div class="framework-title">Paul Graham 创业思维</div>
+      <div class="framework-desc">YC创业哲学、产品市场契合、增长黑客、创业公司生存指南</div>
+      <div class="principles">
+        <div class="principle">做人们想要的东西</div>
+        <div class="principle">保持小规模</div>
+        <div class="principle">快速迭代</div>
+        <div class="principle">专注核心价值</div>
+      </div>
+    </div>
+    
+    <div class="framework-card" onclick="showFrameworkDetail('musk')">
+      <div class="framework-icon">⚡</div>
+      <div class="framework-title">Elon Musk 创新思维</div>
+      <div class="framework-desc">第一性原理、大胆目标设定、垂直整合、跨领域创新</div>
+      <div class="principles">
+        <div class="principle">质疑所有假设</div>
+        <div class="principle">设定不可能的目标</div>
+        <div class="principle">控制整个价值链</div>
+        <div class="principle">物理定律是唯一限制</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 专家咨询 -->
+  <div id="consultation" class="consultation">
+    <div class="consultation-title">💬 gstack专家咨询</div>
+    <p style="text-align: center; opacity: 0.8; margin-bottom: 2rem;">向gstack专家提问，获得融合四大思维框架的专业建议</p>
+    
+    <div class="input-group">
+      <textarea class="question-input" id="questionInput" rows="4" placeholder="请输入您的问题，例如：如何设计一个可扩展的微服务架构？如何找到产品市场契合？如何进行有效的技术决策？"></textarea>
+    </div>
+    
+    <button class="ask-button" onclick="askGstackExpert()">
+      🧠 咨询gstack专家
+    </button>
+    
+    <div class="response" id="expertResponse">
+      <div class="response-title">gstack专家回答：</div>
+      <div id="responseContent"></div>
+      <div style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+        💡 此回答融合了Google工程思维、Martin Fowler设计原则、Paul Graham创业哲学和Elon Musk创新方法。
+      </div>
+    </div>
+  </div>
+
+  <!-- 关于 -->
+  <div id="about" class="footer">
+    <p>gstack专家系统 v1.0.0</p>
+    <p>世界顶级思维合集 · 为决策者提供多维思考框架</p>
+    <p style="margin-top: 1rem;">👥 团队：冷峰(AI CEO) + 周杰(产品合伙人) | 🚀 Apexunit</p>
+    <p style="font-size: 0.9rem; margin-top: 0.5rem;">我们不是在模拟人类团队，而是在创造AI原生的工作方式</p>
+  </div>
+
+  <script>
+    // 思维框架详情
+    const frameworkDetails = {
+      google: {
+        title: "Google Staff Engineer 思维",
+        principles: [
+          "第一性原理思考：从基本原理出发，而不是类比",
+          "系统设计优先：先设计，后实现",
+          "数据驱动决策：用数据验证假设",
+          "技术债务管理：主动管理，而不是逃避",
+          "工程卓越文化：质量是每个人的责任"
+        ]
+      },
+      fowler: {
+        title: "Martin Fowler 工程思维", 
+        principles: [
+          "持续重构：代码应该持续改进",
+          "测试驱动开发：测试先行，确保质量",
+          "领域建模：业务逻辑是核心",
+          "演进式架构：架构应该能够演进",
+          "简单设计：最简单的可行方案"
+        ]
+      },
+      graham: {
+        title: "Paul Graham 创业思维",
+        principles: [
+          "做人们想要的东西：解决真实需求",
+          "保持小规模：小团队更高效", 
+          "快速迭代：快速试错，快速学习",
+          "专注核心价值：做一件事，做到极致",
+          "与用户交流：用户是最好的老师"
+        ]
+      },
+      musk: {
+        title: "Elon Musk 创新思维",
+        principles: [
+          "质疑所有假设：常识可能是错误的",
+          "设定不可能的目标：推动边界",
+          "控制整个价值链：垂直整合",
+          "跨领域创新：组合不同领域知识",
+          "物理定律是唯一限制：其他都可以突破"
+        ]
+      }
+    };
+
+    // 专家回答库
+    const expertResponses = [
+      (question) => `基于第一性原理分析：${question}\n\n🏢 Google工程思维：从系统设计角度出发，考虑可扩展性、可靠性和性能。定义清晰的边界和接口，采用微服务架构，确保每个服务职责单一。\n\n🔧 Martin Fowler建议：实施持续重构，采用测试驱动开发，建立领域模型。确保代码质量，建立自动化测试和部署流水线。\n\n🚀 Paul Graham观点：保持简单，快速验证假设。先找到产品市场契合，再优化架构。小团队，快速迭代，与用户紧密沟通。\n\n⚡ Elon Musk方法：设定大胆目标，质疑现有方案。考虑10倍改进，而不是10%优化。垂直整合关键组件，控制整个价值链。`,
+      
+      (question) => `综合四大思维框架：${question}\n\n1. 系统思维（Google）：\n   • 定义问题边界和约束\n   • 设计可水平扩展的架构\n   • 建立监控和告警系统\n\n2. 工程卓越（Martin Fowler）：\n   • 实施持续集成/持续部署\n   • 建立代码审查文化\n   • 定期进行架构评审\n\n3. 创业敏捷（Paul Graham）：\n   • 最小可行产品优先\n   • 快速获取用户反馈\n   • 根据数据调整方向\n\n4. 创新突破（Elon Musk）：\n   • 质疑行业惯例\n   • 寻求根本性创新\n   • 建立竞争优势`,
+      
+      (question) => `gstack专家建议：${question}\n\n🔍 分析框架：\n• Google角度：技术可行性和可扩展性\n• Martin Fowler角度：工程质量和可维护性\n• Paul Graham角度：市场需求和用户价值\n• Elon Musk角度：创新潜力和竞争优势\n\n🎯 行动建议：\n1. 短期：快速原型验证核心假设\n2. 中期：建立可扩展的技术基础\n3. 长期：构建竞争壁垒和生态系统\n\n💡 关键洞察：\n真正的创新往往来自不同思维框架的交叉点。不要局限于单一视角，要融合工程严谨性、市场需求和创新突破。`
+    ];
+
+    // 显示思维框架详情
+    function showFrameworkDetail(framework) {
+      const detail = frameworkDetails[framework];
+      let message = `🧠 ${detail.title}\n\n核心原则：\n`;
+      detail.principles.forEach((principle, index) => {
+        message += `${index + 1}. ${principle}\n`;
+      });
+      alert(message);
+    }
+
+    // 咨询gstack专家
+    function askGstackExpert() {
+      const question = document.getElementById('questionInput').value.trim();
+      const responseDiv = document.getElementById('expertResponse');
+      const responseContent = document.getElementById('responseContent');
+      
+      if (!question) {
+        alert('请输入您的问题');
+        return;
+      }
+      
+      // 显示加载状态
+      responseContent.innerHTML = '<p style="opacity: 0.7;">🧠 gstack专家正在思考中...</p>';
+      responseDiv.style.display = 'block';
+      
+      // 模拟思考过程
+      setTimeout(() => {
+        const randomResponse = expertResponses[Math.floor(Math.random() * expertResponses.length)];
+        const answer = randomResponse(question);
+        
+        // 格式化回答
+        const formattedAnswer = answer.replace(/\n/g, '<br>').replace(/•/g, '•');
+        responseContent.innerHTML = formattedAnswer;
+        
+        // 滚动到回答
+        responseDiv.scrollIntoView({ behavior: 'smooth' });
+        
+        // 记录问题
+        console.log(`gstack咨询：${question.substring(0, 50)}...`);
+      }, 1500);
+    }
+
+    // 导航激活
+    document.addEventListener('DOMContentLoaded', function() {
+      // 平滑滚动
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href').substring(1);
+          const targetElement = document.getElementById(targetId);
+          if (targetElement) {
+            targetElement.scrollIntoView({ behavior: 'smooth' });
+          }
+          
+          // 更新激活状态
+          document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+          this.classList.add('active');
+        });
+      });
+      
+      // 示例问题轮换
+      const exampleQuestions = [
+        '如何设计一个可扩展的微服务架构？',
+        '创业公司如何找到产品市场契合？',
+        '如何进行有效的技术决策？',
+        '如何平衡创新和工程卓越？',
+        '如何建立高效的工程团队文化？',
+        '如何管理复杂项目的技术债务？'
+      ];
+      
+      let questionIndex = 0;
+      const input = document.getElementById('questionInput');
+      setInterval(() => {
+        input.placeholder = `例如：${exampleQuestions[questionIndex]}`;
+        questionIndex = (questionIndex + 1) % exampleQuestions.length;
+      }, 3000);
+      
+      // 输入框自动调整高度
+      input.addEventListener('input', function() {
+        this.style.height = 'auto';
+        this.style.height = (this.scrollHeight) + 'px';
+      });
+    });
+  </script>
+</body>
+</html>

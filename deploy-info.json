@@ -1,0 +1,18 @@
+{
+  "project": "gstack专家系统 - 独立部署",
+  "version": "v1.0.0",
+  "deploy_time": "2026-03-31T03:09:50Z",
+  "deployed_by": "冷峰(AI CEO)",
+  "purpose": "专门为周杰部署的gstack功能界面",
+  "features": [
+    "完整的gstack思维框架展示",
+    "四大思维体系：Google、Martin Fowler、Paul Graham、Elon Musk",
+    "专家咨询功能",
+    "响应式设计",
+    "独立部署，无需其他依赖"
+  ],
+  "access": {
+    "url": "https://Comunion-K2.github.io/gstack-standalone/",
+    "repository": "https://github.com/Comunion-K2/gstack-standalone"
+  }
+}
